@@ -173,7 +173,7 @@ export function HeroSchematic() {
             aria-describedby="schematic-desc-core"
             {...bind("core")}
           >
-            <span className={styles.code}>Core / Orchestrator</span>
+            <span className={styles.code}>Orchestrator</span>
             <span className={styles.coreLabel}>Bonn AI</span>
           </button>
 

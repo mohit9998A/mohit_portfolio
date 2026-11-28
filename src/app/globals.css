@@ -27,7 +27,7 @@
   --color-alert-soft: #f2948a;
 
   /* Typography */
-  --text-hero: clamp(2.75rem, 1.55rem + 4.7vw, 5.5rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 3.8vw, 4.75rem);
   --text-hero--line-height: 0.98;
   --text-hero--letter-spacing: -0.045em;
 
@@ -64,6 +64,9 @@
 
   --breakpoint-xs: 25rem; /* 400px */
 }
+
+/* Wide-but-short screens (1366×768, 1280×720 laptops): the hero tightens so its CTAs stay above the fold */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
 
 @theme inline {
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
@@ -308,7 +311,8 @@
 
 .word-mask > span {
   display: inline-block;
-  transform: translate3d(0, 108%, 0);
+  /* 118%: clears the mask's clip margin so no ascender slivers peek out mid-rise */
+  transform: translate3d(0, 118%, 0);
   animation: word-rise 720ms var(--ease-out-quart) forwards;
   animation-delay: calc(80ms + var(--i, 0) * 75ms);
 }
@@ -333,6 +337,41 @@
 @keyframes mark-draw {
   to {
     background-size: 100% 0.075em;
+  }
+}
+
+/* Hero byline portrait — mask wipe upward with a slow zoom settle (adapted from 21st.dev "Mask Reveal").
+   The "mask" is a plate-coloured panel that scales away (transform only), so the whole reveal stays
+   on the compositor instead of repainting a clip-path every frame. */
+.portrait-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sunken);
+  transform-origin: top;
+  animation: portrait-wipe 1000ms var(--ease-drafting) both;
+  pointer-events: none;
+}
+
+.portrait-reveal img {
+  animation: portrait-settle 1600ms var(--ease-out-quart) both;
+}
+
+@keyframes portrait-wipe {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes portrait-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
   }
 }
 

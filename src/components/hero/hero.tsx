@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { type CSSProperties, Fragment } from "react";
 
+import heroPortrait from "@/assets/mohit-dutta-hero.jpg";
 import { ButtonLink } from "@/components/ui/links";
 import { heroMetrics } from "@/content/profile";
 import { site } from "@/content/site";
@@ -19,6 +21,43 @@ const HEADLINE: HeadlinePart[] = [
   "prompt.",
 ];
 
+/**
+ * Byline plate: the headline is written in the first person, so the portrait and
+ * name sit directly above it — "I" has a face. The 4:5 plate is framed with the
+ * same drafting corner marks as Fig. 1 and develops in with a mask wipe on load.
+ */
+function Byline() {
+  return (
+    <div className="flex items-center gap-4 border-b border-line pb-6 xs:gap-5 sm:gap-6 lg:pb-7 short:pb-5">
+      <div className="corner-marks shrink-0 p-[5px] [--cm-len:10px]">
+        <div className="portrait-reveal relative aspect-[4/5] w-[84px] overflow-hidden bg-sunken xs:w-[92px] sm:w-[104px] lg:w-[112px] xl:w-[120px] short:w-[96px]">
+          <Image
+            src={heroPortrait}
+            alt="Portrait of Mohit Dutta"
+            fill
+            loading="eager"
+            sizes="(min-width: 1280px) 120px, (min-width: 1024px) 112px, (min-width: 640px) 104px, 92px"
+            className="object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <div className="fade-in-up min-w-0" style={{ "--d": "140ms" } as CSSProperties}>
+        <p className="font-display text-[clamp(1.375rem,1.12rem+1vw,1.875rem)] font-semibold leading-none tracking-[-0.03em]">
+          {site.name}
+        </p>
+        <p className="label-mono mt-3 text-fg">AI / ML Engineer</p>
+        <p className="label-mono mt-1 text-fg-3">Generative AI · Agentic Systems · Automation</p>
+        <p className="label-mono mt-1 text-fg-3">{site.location}</p>
+        <p className="mt-3 flex items-center gap-2 text-[0.8125rem] leading-none text-fg-2">
+          <span aria-hidden className="size-1.5 shrink-0 bg-accent" />
+          Open to opportunities
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /** Word-by-word mask reveal, CSS only — the LCP text never waits on JavaScript. */
 function Headline() {
   let index = 0;
@@ -32,7 +71,7 @@ function Headline() {
   };
 
   return (
-    <h1 id="hero-title" className="text-hero font-semibold">
+    <h1 id="hero-title" className="text-hero font-semibold short:text-[clamp(2.75rem,1.6rem+3.5vw,4.25rem)]">
       <span className="sr-only">{HEADLINE_TEXT}</span>
       <span aria-hidden>
         {HEADLINE.map((part, p) => (
@@ -96,32 +135,27 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate pt-[calc(var(--header-h)+clamp(1.75rem,3.6vw,3.25rem))]"
+      className="relative isolate pt-[calc(var(--header-h)+clamp(1.5rem,3.2vw,3rem))] short:pt-[calc(var(--header-h)+1.25rem)]"
     >
       <ColumnGuides />
 
       <div className="shell grid-page items-start gap-y-14 lg:items-center">
         <div className="col-span-full lg:col-span-6 xl:col-span-7">
-          <div className="fade-in-up flex flex-col gap-1.5" style={{ "--d": "0ms" } as CSSProperties}>
-            <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.01em]">{site.name}</p>
-            <p className="label-mono text-fg">AI / ML Engineer</p>
-            <p className="label-mono text-fg-3">Generative AI · Agentic Systems · Automation</p>
-            <p className="label-mono text-fg-3">{site.location}</p>
-          </div>
+          <Byline />
 
-          <div className="mt-7 lg:mt-8">
+          <div className="mt-7 lg:mt-9 short:mt-6">
             <Headline />
           </div>
 
           {/* Never fade the lede: as the largest text block on phones it is the LCP element */}
-          <p className="mt-6 max-w-[36rem] text-lede text-fg-2">
+          <p className="mt-6 max-w-[36rem] text-lede text-fg-2 short:mt-5">
             I design and build enterprise AI assistants, multi-agent architectures, intelligent data
             systems and automated business workflows — connecting LLMs, APIs, enterprise platforms and
             real-world operations.
           </p>
 
           <div
-            className="fade-in-up mt-8 flex flex-col gap-3 xs:flex-row"
+            className="fade-in-up mt-8 flex flex-col gap-3 xs:flex-row short:mt-6"
             style={{ "--d": "860ms" } as CSSProperties}
           >
             <ButtonLink href="#work" arrow="down" className="w-full xs:w-auto">
