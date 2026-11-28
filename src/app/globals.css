@@ -1,0 +1,465 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — "Editorial Intelligence"
+   Raw palette (brief) → semantic tokens (light / .tone-dark) → utilities.
+   ════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  --color-*: initial;
+
+  /* Brief palette */
+  --color-paper: #f5f3ee; /* Warm Ivory — main background */
+  --color-ink: #151719; /* Near Black — primary text */
+  --color-charcoal: #171a1d; /* Deep Charcoal — dark sections */
+  --color-graphite: #545b63; /* Graphite — secondary text */
+  --color-stone: #858b91; /* Stone Grey — large text & decoration only (3.1:1 on paper) */
+  --color-rule: #dcd9d1; /* Warm Grey — borders */
+  --color-cobalt: #2857d9; /* Cobalt Blue — interaction only */
+  --color-white: #ffffff;
+  --color-pale: #eaf0ff; /* Pale Blue — subtle highlight */
+  --color-black: #000000;
+
+  /* Status hues — used only inside product mock-ups */
+  --color-amber: #a15c07;
+  --color-amber-soft: #e3a957;
+  --color-alert: #b42318;
+  --color-alert-soft: #f2948a;
+
+  /* Typography */
+  --text-hero: clamp(2.75rem, 1.55rem + 4.7vw, 5.5rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.045em;
+
+  --text-display: clamp(2.125rem, 1.6rem + 1.9vw, 3rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-title: clamp(1.4375rem, 1.06rem + 1.2vw, 2rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.026em;
+
+  --text-lede: clamp(1.125rem, 1.02rem + 0.42vw, 1.3125rem);
+  --text-lede--line-height: 1.5;
+  --text-lede--letter-spacing: -0.008em;
+
+  --text-body: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+
+  --text-nav: 0.875rem;
+  --text-nav--line-height: 1.2;
+
+  --text-meta: clamp(0.6875rem, 0.67rem + 0.08vw, 0.75rem);
+  --text-meta--line-height: 1.5;
+
+  --text-label: clamp(0.625rem, 0.6rem + 0.1vw, 0.6875rem);
+  --text-label--line-height: 1.4;
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-drafting: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 25rem; /* 400px */
+}
+
+@theme inline {
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Semantic colours — resolve per tone (light by default, flipped in .tone-dark) */
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-wash: var(--accent-wash);
+  --color-on-accent: var(--on-accent);
+}
+
+:root {
+  --fg: var(--color-ink);
+  --fg-2: var(--color-graphite);
+  --fg-3: #686e75; /* AA-compliant muted text on paper (4.6:1) */
+  --line: var(--color-rule);
+  --line-strong: #c4c0b6;
+  --bg: var(--color-paper);
+  --raised: var(--color-white);
+  --sunken: #eeebe4;
+  --accent: var(--color-cobalt);
+  --accent-hover: #1d44b3;
+  --accent-wash: var(--color-pale);
+  --on-accent: #ffffff;
+
+  --gutter: clamp(1.25rem, 4.5vw, 2.5rem);
+  --header-h: 64px;
+  --section-space: clamp(5.5rem, 3.75rem + 6vw, 9.5rem);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+.tone-dark {
+  --fg: #f2f1ec;
+  --fg-2: #b4b9be;
+  --fg-3: #8e959b;
+  --line: #2c3136;
+  --line-strong: #3d444a;
+  --bg: var(--color-charcoal);
+  --raised: #1f2327;
+  --sunken: #131619;
+  --accent: #8aa6ff;
+  --accent-hover: #adc1ff;
+  --accent-wash: #1c2540;
+  --on-accent: #0b1430;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--color-paper);
+    scroll-padding-top: calc(var(--header-h) + 12px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss03";
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* `text-wrap: pretty` is applied only to lede paragraphs (see .text-lede): on every p/li of
+     a 2,000-element page its line-breaking cost dominated mobile layout time. */
+  .text-lede {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-pale);
+    color: var(--color-ink);
+  }
+
+  .tone-dark ::selection {
+    background-color: var(--color-cobalt);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Sections receive programmatic focus after keyboard anchor jumps — no box around the whole section */
+  section[tabindex="-1"]:focus,
+  article[tabindex="-1"]:focus,
+  main:focus {
+    outline: none;
+  }
+
+  svg text {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   UTILITIES
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Page container: 1240px content width + fluid gutters */
+@utility shell {
+  width: 100%;
+  max-width: calc(1240px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* 12-column grid (4 → 8 → 12) */
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1rem;
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Technical labels (IBM Plex Mono) */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Metadata (IBM Plex Mono, sentence case) */
+@utility meta-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+@utility section-space {
+  padding-block: var(--section-space);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Below-the-fold sections: skip layout & paint until they approach the viewport.
+   `auto` remembers each section's real height once it has rendered. */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1600px;
+}
+
+/* Drafting corner marks — frames a figure like a drawing sheet */
+@utility corner-marks {
+  --cm: var(--line-strong);
+  --cm-len: 12px;
+  background-image:
+    linear-gradient(var(--cm), var(--cm)), linear-gradient(var(--cm), var(--cm)),
+    linear-gradient(var(--cm), var(--cm)), linear-gradient(var(--cm), var(--cm)),
+    linear-gradient(var(--cm), var(--cm)), linear-gradient(var(--cm), var(--cm)),
+    linear-gradient(var(--cm), var(--cm)), linear-gradient(var(--cm), var(--cm));
+  background-size:
+    var(--cm-len) 1px, 1px var(--cm-len),
+    var(--cm-len) 1px, 1px var(--cm-len),
+    var(--cm-len) 1px, 1px var(--cm-len),
+    var(--cm-len) 1px, 1px var(--cm-len);
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+  background-repeat: no-repeat;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   MOTION PRIMITIVES
+   One orchestrated hero moment; everything else answers the user.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Hero headline — word mask reveal (CSS-only so it starts before hydration) */
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.word-mask > span {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+  animation: word-rise 720ms var(--ease-out-quart) forwards;
+  animation-delay: calc(80ms + var(--i, 0) * 75ms);
+}
+
+@keyframes word-rise {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Editorial accent: a drafted cobalt rule under a phrase, survives line wraps */
+.drafted-mark {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 94%;
+  background-size: 0% 0.075em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: mark-draw 760ms var(--ease-drafting) 980ms forwards;
+}
+
+@keyframes mark-draw {
+  to {
+    background-size: 100% 0.075em;
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: fade-in-up 620ms var(--ease-out-quart) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes fade-in-up {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Scroll-triggered reveals. Hidden state applies only when JS can reveal it. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="rule"] {
+    transform-origin: left center;
+    transition: transform 1000ms var(--ease-drafting);
+  }
+  [data-reveal="rule"]:not([data-revealed]) {
+    transform: scaleX(0);
+  }
+
+  [data-reveal="wipe"] {
+    transition: clip-path 1100ms var(--ease-drafting);
+  }
+  [data-reveal="wipe"]:not([data-revealed]) {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  [data-reveal="fade"] {
+    transition:
+      opacity 600ms var(--ease-out-quart),
+      transform 600ms var(--ease-out-quart);
+    transition-delay: calc(var(--stagger, 0) * 80ms);
+  }
+  [data-reveal="fade"]:not([data-revealed]) {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  /* Schematic lines draw themselves once their figure enters the viewport */
+  [data-reveal] .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1200ms var(--ease-drafting);
+    transition-delay: calc(200ms + var(--n, 0) * 90ms);
+  }
+  [data-reveal][data-revealed] .draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A single pulse travelling along a horizontal connector */
+.wire-pulse {
+  left: 0;
+  opacity: 0;
+  animation: wire-pulse 900ms var(--ease-drafting) forwards;
+}
+
+@keyframes wire-pulse {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 0.75rem);
+    opacity: 0;
+  }
+}
+
+/* Content swap inside interactive mock-ups */
+.swap-in {
+  animation: swap-in 320ms var(--ease-out-quart) both;
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Small directional arrows that nudge on hover/focus */
+.arrow-nudge {
+  transition: transform 200ms var(--ease-out-quart);
+}
+a:hover .arrow-nudge,
+a:focus-visible .arrow-nudge,
+button:hover .arrow-nudge,
+button:focus-visible .arrow-nudge {
+  transform: translate3d(2px, -2px, 0);
+}
+a:hover .arrow-nudge-down,
+a:focus-visible .arrow-nudge-down {
+  transform: translate3d(0, 3px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .word-mask > span {
+    transform: none;
+  }
+  .drafted-mark {
+    background-size: 100% 0.075em;
+  }
+  .fade-in-up {
+    opacity: 1;
+    transform: none;
+  }
+}
