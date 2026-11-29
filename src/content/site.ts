@@ -20,9 +20,10 @@ export const site = {
   currentOrg: "Bonn Nutrients",
   email: "mohitduttaaiml@gmail.com",
   phone: { display: "+91 8968935766", href: "tel:+918968935766" },
-  /** Configurable resume location — swap via NEXT_PUBLIC_RESUME_URL without touching code. */
+  /** Resume location (Google Drive). NEXT_PUBLIC_RESUME_URL can override it without touching code. */
   resumeUrl:
-    process.env.NEXT_PUBLIC_RESUME_URL || "/resume/Mohit-Dutta-AI-ML-Engineer-Resume.pdf",
+    process.env.NEXT_PUBLIC_RESUME_URL?.trim() ||
+    "https://drive.google.com/file/d/1tA_lbewI2eqIm83_eZSgcz0kI6bJleyF/view?usp=sharing",
   resumeFileName: "Mohit-Dutta-AI-ML-Engineer-Resume.pdf",
   seo: {
     title: "Mohit Dutta | AI Engineer | Generative AI & Agentic AI",
