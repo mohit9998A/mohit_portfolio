@@ -1,10 +1,13 @@
 "use client";
 
-import { type CSSProperties, useEffect, useState } from "react";
+import Image from "next/image";
+import { type CSSProperties, useState } from "react";
+
+import heroPortrait from "@/assets/mohit-dutta-hero.jpg";
 import { cn } from "@/lib/cn";
 import styles from "./hero-schematic.module.css";
 
-type AgentId = "voice" | "whatsapp" | "analyst" | "viz" | "workflow" | "mcp";
+type AgentId = "voice" | "bonn" | "analyst" | "viz" | "toll" | "automation";
 type NodeId = AgentId | "core";
 
 type SchematicNode = {
@@ -12,82 +15,81 @@ type SchematicNode = {
   code: string;
   label: string;
   description: string;
-  /** Inbound nodes are channels: their pulse travels toward the orchestrator. */
   order: number;
   radial: { x: number; y: number; path: string };
   stacked: { x: number; y: number; path: string };
 };
 
-// Radial canvas 520×500, orchestrator at (260, 250). Stacked canvas 340×560, orchestrator at (170, 56).
+// Radial canvas 520×370 centered at (260, 185). Stacked canvas 340×550 centered at (170, 56).
 const NODES: SchematicNode[] = [
   {
     id: "voice",
-    code: "Ch 1 / Channel",
-    label: "Voice Agent",
-    description: "Holds real-time voice conversations — 10+ concurrent calls with support for three languages.",
+    code: "07 · Voice AI",
+    label: "Multi-Agent Voice Agent",
+    description: "Main AI Receptionist routing 300+ inbound calls 24/7 (7 concurrent), 6 Bonn Group brand RAGs & +30% retention.",
     order: 0,
-    radial: { x: 130, y: 84, path: "M130 84 V156 Q130 166 140 166 H250 Q260 166 260 176 V250" },
+    radial: { x: 130, y: 48, path: "M130 48 V98 Q130 108 140 108 H250 Q260 108 260 118 V185" },
     stacked: { x: 82, y: 205, path: "M82 205 H160 Q170 205 170 195 V56" },
   },
   {
-    id: "whatsapp",
-    code: "Ch 2 / Channel",
-    label: "WhatsApp Interface",
-    description: "Lets employees reach the assistant from WhatsApp, without opening another tool.",
+    id: "bonn",
+    code: "01 · Enterprise",
+    label: "Bonn AI Orchestrator",
+    description: "Self-hosted open-weight LLM assistant serving 400+ employees across SAP S/4HANA, Darwinbox & M365.",
     order: 1,
-    radial: { x: 390, y: 84, path: "M390 84 V156 Q390 166 380 166 H270 Q260 166 260 176 V250" },
+    radial: { x: 390, y: 48, path: "M390 48 V98 Q390 108 380 108 H270 Q260 108 260 118 V185" },
     stacked: { x: 258, y: 205, path: "M258 205 H180 Q170 205 170 195 V56" },
   },
   {
     id: "analyst",
-    code: "Ag 1 / Agent",
+    code: "01 · Analytics",
     label: "Data Analyst Agent",
-    description: "Queries four Power BI dashboards with DAX and traces root causes across them.",
+    description: "Queries 4 Power BI dashboards via Microsoft Graph API & GraphQL using DAX for automated root-cause analysis.",
     order: 2,
-    radial: { x: 78, y: 250, path: "M260 250 H78" },
-    stacked: { x: 82, y: 350, path: "M170 56 V340 Q170 350 160 350 H82" },
+    radial: { x: 74, y: 185, path: "M260 185 H74" },
+    stacked: { x: 82, y: 345, path: "M170 56 V335 Q170 345 160 345 H82" },
   },
   {
     id: "viz",
-    code: "Ag 2 / Agent",
+    code: "01 · Charts",
     label: "Visualization Agent",
-    description: "Turns the data it retrieves into Python-generated charts inside the conversation.",
+    description: "Turns retrieved warehouse and dashboard metrics into Python visualizations directly inside live responses.",
     order: 3,
-    radial: { x: 442, y: 250, path: "M260 250 H442" },
-    stacked: { x: 258, y: 350, path: "M170 56 V340 Q170 350 180 350 H258" },
+    radial: { x: 446, y: 185, path: "M260 185 H446" },
+    stacked: { x: 258, y: 345, path: "M170 56 V335 Q170 345 180 345 H258" },
   },
   {
-    id: "workflow",
-    code: "Ag 3 / Agent",
-    label: "Workflow Agent",
-    description: "Runs n8n automations across Outlook, Calendar, Teams and Contacts — scheduling, reminders and follow-ups.",
+    id: "toll",
+    code: "06 · Patent 52/2025",
+    label: "Smart Toll & ANPR",
+    description: "ESP32 BLE 50 m RSSI radar + YOLOv8s (95.19% peak mAP@50) + EasyOCR validated across 50 vehicles at 80 km/h.",
     order: 4,
-    radial: { x: 130, y: 416, path: "M260 250 V324 Q260 334 250 334 H140 Q130 334 130 344 V416" },
-    stacked: { x: 82, y: 495, path: "M170 56 V485 Q170 495 160 495 H82" },
+    radial: { x: 130, y: 322, path: "M260 185 V252 Q260 262 250 262 H140 Q130 262 130 272 V322" },
+    stacked: { x: 82, y: 485, path: "M170 56 V475 Q170 485 160 485 H82" },
   },
   {
-    id: "mcp",
-    code: "Cx / Connector",
-    label: "MCP Connectors",
-    description: "Custom Model Context Protocol connectors for SAP S/4HANA, Darwinbox, Excel, PowerPoint and Word.",
+    id: "automation",
+    code: "02–05 · Systems",
+    label: "Q-Commerce & CRM",
+    description: "Blinkit/Zepto price radar OS, bonn.in async lead automation, and AI-powered payment reconciliation.",
     order: 5,
-    radial: { x: 390, y: 416, path: "M260 250 V324 Q260 334 270 334 H380 Q390 334 390 344 V416" },
-    stacked: { x: 258, y: 495, path: "M170 56 V485 Q170 495 180 495 H258" },
+    radial: { x: 390, y: 322, path: "M260 185 V252 Q260 262 270 262 H380 Q390 262 390 272 V322" },
+    stacked: { x: 258, y: 485, path: "M170 56 V475 Q170 485 180 485 H258" },
   },
 ];
 
 const CORE_DESCRIPTION =
-  "Receives every request from voice and WhatsApp, decides which specialised agent or connector should handle it, and composes the answer.";
+  "Architecting self-hosted enterprise LLMs, 24/7 Multi-Agent Voice AI routers, computer vision pipelines, and patented edge IoT hardware.";
 
 const JUNCTIONS = {
   radial: [
-    [260, 166],
-    [260, 334],
+    [260, 108],
+    [260, 262],
   ],
   stacked: [
     [170, 205],
-    [170, 350],
-    [170, 495],
+    [170, 345],
+    [170, 485],
   ],
 } as const;
 
@@ -96,13 +98,6 @@ const pct = (value: number, total: number) => `${((value / total) * 100).toFixed
 export function HeroSchematic() {
   const [hovered, setHovered] = useState<NodeId | null>(null);
   const [pinned, setPinned] = useState<NodeId | null>(null);
-  const [intro, setIntro] = useState(true);
-
-  // The intro sequence plays once, then hands control to the visitor.
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIntro(false), 3800);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const active = hovered ?? pinned;
   const isLit = (id: AgentId) => active === "core" || active === id;
@@ -119,12 +114,12 @@ export function HeroSchematic() {
   const readout =
     active && active !== "core"
       ? NODES.find((node) => node.id === active)!
-      : { code: "Core / Orchestrator", label: "Bonn AI Orchestrator", description: CORE_DESCRIPTION };
+      : { code: "Architect / Mohit Dutta", label: "AI Systems & Patent Portfolio", description: CORE_DESCRIPTION };
 
   const renderLayer = (layout: "radial" | "stacked") => (
     <svg
       className={cn(styles.svg, styles[layout])}
-      viewBox={layout === "radial" ? "0 0 520 500" : "0 0 340 560"}
+      viewBox={layout === "radial" ? "0 0 520 370" : "0 0 340 550"}
       aria-hidden
       focusable="false"
     >
@@ -150,16 +145,19 @@ export function HeroSchematic() {
 
   return (
     <figure
-      className={cn(styles.root, intro && styles.intro)}
+      className={styles.root}
       data-active={active ?? undefined}
       aria-labelledby="schematic-caption"
     >
-      <div className="corner-marks p-3 sm:p-5">
-        <div className="flex items-baseline justify-between gap-4 pb-3">
+      <div className="corner-marks bg-raised/65 p-3 sm:p-4">
+        <div className="flex items-baseline justify-between gap-4 pb-1.5">
           <p id="schematic-caption" className="label-mono text-fg-2">
-            Fig. 1 — Bonn AI architecture
+            Fig. 1 — Mohit Dutta · Systems Architecture
           </p>
-          <p className="meta-mono hidden text-fg-3 xs:block">Schematic</p>
+          <p className="meta-mono hidden items-center gap-1.5 text-accent xs:inline-flex">
+            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+            Live Flow
+          </p>
         </div>
 
         <div className={styles.canvas}>
@@ -173,8 +171,19 @@ export function HeroSchematic() {
             aria-describedby="schematic-desc-core"
             {...bind("core")}
           >
-            <span className={styles.code}>Orchestrator</span>
-            <span className={styles.coreLabel}>Bonn AI</span>
+            <div className={styles.avatarWrap}>
+              <Image
+                src={heroPortrait}
+                alt="Portrait of Mohit Dutta"
+                loading="eager"
+                sizes="88px"
+                className={styles.avatarImg}
+              />
+            </div>
+            <div className="min-w-0 text-center">
+              <span className={styles.coreTag}>AI Architect</span>
+              <span className={styles.coreLabel}>Mohit Dutta</span>
+            </div>
           </button>
 
           {NODES.map((node, index) => (
@@ -187,9 +196,9 @@ export function HeroSchematic() {
               style={
                 {
                   "--rx": pct(node.radial.x, 520),
-                  "--ry": pct(node.radial.y, 500),
+                  "--ry": pct(node.radial.y, 370),
                   "--sx": pct(node.stacked.x, 340),
-                  "--sy": pct(node.stacked.y, 560),
+                  "--sy": pct(node.stacked.y, 550),
                   "--n": index,
                 } as CSSProperties
               }
@@ -201,20 +210,22 @@ export function HeroSchematic() {
           ))}
         </div>
 
-        {/* Visual readout (screen readers get each node's description directly) */}
-        <div className={cn(styles.readout, "mt-4 border-t border-line pt-4")} aria-hidden>
+        {/* Compact readout (screen readers get each node's description directly) */}
+        <div className={cn(styles.readout, "mt-2 border-t border-line pt-2")} aria-hidden>
           <div key={readout.label} className={styles.readoutBody}>
-            <p className="label-mono text-accent">{readout.code}</p>
-            <p className="mt-1.5 font-display text-[1.0625rem] font-semibold tracking-[-0.015em]">
-              {readout.label}
-            </p>
-            <p className="mt-1 max-w-[52ch] text-small text-fg-2">{readout.description}</p>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="label-mono text-accent">{readout.code}</p>
+              <p className="font-display text-[0.875rem] font-semibold tracking-[-0.015em] text-fg">
+                {readout.label}
+              </p>
+            </div>
+            <p className="mt-1 text-[0.8125rem] leading-snug text-fg-2">{readout.description}</p>
           </div>
         </div>
       </div>
 
-      <figcaption className="meta-mono mt-3 text-fg-3">
-        Hover or tap a node to inspect it. Illustrative schematic — not live telemetry.
+      <figcaption className="meta-mono mt-1.5 text-fg-3">
+        Click or hover any node to inspect the live project module.
       </figcaption>
 
       <div className="sr-only">

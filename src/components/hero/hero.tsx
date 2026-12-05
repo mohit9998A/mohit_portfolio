@@ -1,7 +1,6 @@
-import Image from "next/image";
+import { Award, PhoneCall, ScanLine, Users } from "lucide-react";
 import { type CSSProperties, Fragment } from "react";
 
-import heroPortrait from "@/assets/mohit-dutta-hero.jpg";
 import { ButtonLink } from "@/components/ui/links";
 import { heroMetrics } from "@/content/profile";
 import { site } from "@/content/site";
@@ -9,51 +8,29 @@ import { HeroSchematic } from "./hero-schematic";
 
 type HeadlinePart = string | { mark: string[] };
 
-const HEADLINE_TEXT = "I engineer AI systems that move beyond the prompt.";
+const HEADLINE_TEXT = "I engineer production AI systems.";
 const HEADLINE: HeadlinePart[] = [
   "I",
   "engineer",
-  { mark: ["AI", "systems"] },
-  "that",
-  "move",
-  "beyond",
-  "the",
-  "prompt.",
+  { mark: ["production", "AI"] },
+  "systems.",
 ];
 
-/**
- * Byline plate: the headline is written in the first person, so the portrait and
- * name sit directly above it — "I" has a face. The 4:5 plate is framed with the
- * same drafting corner marks as Fig. 1 and develops in with a mask wipe on load.
- */
-function Byline() {
+/** Compact top identity bar — the portrait now sits inside the central Fig. 1 orchestrator node. */
+function IdentityPill() {
   return (
-    <div className="flex items-center gap-4 border-b border-line pb-6 xs:gap-5 sm:gap-6 lg:pb-7 short:pb-5">
-      <div className="corner-marks shrink-0 p-[5px] [--cm-len:10px]">
-        <div className="portrait-reveal relative aspect-[4/5] w-[84px] overflow-hidden bg-sunken xs:w-[92px] sm:w-[104px] lg:w-[112px] xl:w-[120px] short:w-[96px]">
-          <Image
-            src={heroPortrait}
-            alt="Portrait of Mohit Dutta"
-            fill
-            loading="eager"
-            sizes="(min-width: 1280px) 120px, (min-width: 1024px) 112px, (min-width: 640px) 104px, 92px"
-            className="object-cover object-top"
-          />
-        </div>
-      </div>
-
-      <div className="fade-in-up min-w-0" style={{ "--d": "140ms" } as CSSProperties}>
-        <p className="font-display text-[clamp(1.375rem,1.12rem+1vw,1.875rem)] font-semibold leading-none tracking-[-0.03em]">
-          {site.name}
-        </p>
-        <p className="label-mono mt-3 text-fg">AI / ML Engineer</p>
-        <p className="label-mono mt-1 text-fg-3">Generative AI · Agentic Systems · Automation</p>
-        <p className="label-mono mt-1 text-fg-3">{site.location}</p>
-        <p className="mt-3 flex items-center gap-2 text-[0.8125rem] leading-none text-fg-2">
-          <span aria-hidden className="size-1.5 shrink-0 bg-accent" />
-          Open to opportunities
-        </p>
-      </div>
+    <div
+      className="fade-in-up inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 border border-line-strong bg-raised/85 px-3 py-2"
+      style={{ "--d": "80ms" } as CSSProperties}
+    >
+      <span className="inline-flex items-center gap-2 font-display text-[0.875rem] font-semibold tracking-[-0.02em] text-fg">
+        <span aria-hidden className="size-1.5 shrink-0 bg-accent" />
+        {site.name}
+      </span>
+      <span aria-hidden className="text-fg-3">·</span>
+      <span className="label-mono text-fg-2">AI/ML Engineer · AI Researcher · MCA AIML</span>
+      <span aria-hidden className="hidden text-fg-3 sm:inline">·</span>
+      <span className="meta-mono hidden text-fg-3 sm:inline">{site.location}</span>
     </div>
   );
 }
@@ -71,7 +48,10 @@ function Headline() {
   };
 
   return (
-    <h1 id="hero-title" className="text-hero font-semibold short:text-[clamp(2.75rem,1.6rem+3.5vw,4.25rem)]">
+    <h1
+      id="hero-title"
+      className="text-[clamp(2.25rem,1.35rem+2.9vw,4rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
+    >
       <span className="sr-only">{HEADLINE_TEXT}</span>
       <span aria-hidden>
         {HEADLINE.map((part, p) => (
@@ -112,21 +92,44 @@ function ColumnGuides() {
   );
 }
 
+const METRIC_META = [
+  { tag: "Bonn AI", icon: Users },
+  { tag: "Voice Router", icon: PhoneCall },
+  { tag: "inPASS", icon: Award },
+  { tag: "YOLOv8s", icon: ScanLine },
+] as const;
+
 function CredibilityStrip() {
   return (
-    <div className="grid-page gap-y-6 border-t border-fg/80 pt-5">
-      <p className="label-mono col-span-full text-fg-2 lg:col-span-3">Bonn AI project metrics</p>
-      <dl className="col-span-full grid grid-cols-2 gap-y-8 lg:col-span-9 lg:grid-cols-4">
-        {heroMetrics.map((metric) => (
-          <div key={metric.label} className="flex flex-col border-l border-line pl-4 sm:pl-5">
-            <dt className="label-mono order-2 mt-2.5 max-w-[16ch] text-fg-2">{metric.label}</dt>
-            <dd className="tabular order-1 font-display text-[clamp(2rem,1.45rem+1.6vw,2.75rem)] font-semibold leading-none tracking-[-0.045em]">
-              {metric.value}
+    <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      {heroMetrics.map((metric, idx) => {
+        const meta = METRIC_META[idx] ?? METRIC_META[0];
+        const Icon = meta.icon;
+        return (
+          <div
+            key={metric.label}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-black/[0.08] bg-white px-4 py-3 shadow-[0_2px_10px_-4px_rgba(21,23,25,0.06),0_1px_2px_rgba(21,23,25,0.04)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_12px_24px_-12px_rgba(40,87,217,0.18)]"
+          >
+            <dt className="flex items-center justify-between gap-2">
+              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent-wash text-accent">
+                <Icon aria-hidden strokeWidth={1.85} className="size-3.5" />
+              </span>
+              <span className="rounded-full bg-[#f4f2ed] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-fg-2">
+                {meta.tag}
+              </span>
+            </dt>
+            <dd className="mt-2.5">
+              <span className="tabular block font-display text-[clamp(1.375rem,1.1rem+1vw,1.95rem)] font-semibold leading-none tracking-[-0.04em] text-fg">
+                {metric.value}
+              </span>
+              <span className="mt-1 block text-[0.75rem] leading-snug font-medium text-fg-2">
+                {metric.label}
+              </span>
             </dd>
           </div>
-        ))}
-      </dl>
-    </div>
+        );
+      })}
+    </dl>
   );
 }
 
@@ -135,28 +138,26 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate pt-[calc(var(--header-h)+clamp(1.5rem,3.2vw,3rem))] short:pt-[calc(var(--header-h)+1.25rem)]"
+      className="relative isolate flex flex-col justify-between pt-[calc(var(--header-h)+0.75rem)] lg:min-h-[min(100dvh,45rem)] lg:pt-[calc(var(--header-h)+1rem)]"
     >
       <ColumnGuides />
 
-      <div className="shell grid-page items-start gap-y-14 lg:items-center">
-        <div className="col-span-full lg:col-span-6 xl:col-span-7">
-          <Byline />
+      <div className="shell grid-page items-start gap-y-8 lg:items-center">
+        <div className="col-span-full lg:col-span-6">
+          <IdentityPill />
 
-          <div className="mt-7 lg:mt-9 short:mt-6">
+          <div className="mt-4 lg:mt-5">
             <Headline />
           </div>
 
           {/* Never fade the lede: as the largest text block on phones it is the LCP element */}
-          <p className="mt-6 max-w-[36rem] text-lede text-fg-2 short:mt-5">
-            I design and build enterprise AI assistants, multi-agent architectures, intelligent data
-            systems and automated business workflows — connecting LLMs, APIs, enterprise platforms and
-            real-world operations.
+          <p className="mt-4 max-w-[34rem] text-lede text-fg-2">
+            Enterprise multi-agent AI for 400+ users, 24/7 Voice AI, and patented edge computer vision.
           </p>
 
           <div
-            className="fade-in-up mt-8 flex flex-col gap-3 xs:flex-row short:mt-6"
-            style={{ "--d": "860ms" } as CSSProperties}
+            className="fade-in-up mt-6 flex flex-col gap-3 xs:flex-row"
+            style={{ "--d": "520ms" } as CSSProperties}
           >
             <ButtonLink href="#work" arrow="down" className="w-full xs:w-auto">
               Explore My Work
@@ -173,20 +174,29 @@ export function Hero() {
           </div>
 
           <p
-            className="fade-in-up mt-6 flex items-start gap-2.5 text-small text-fg-2"
-            style={{ "--d": "960ms" } as CSSProperties}
+            className="fade-in-up mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-fg-2"
+            style={{ "--d": "620ms" } as CSSProperties}
           >
-            <span aria-hidden className="mt-[0.5em] size-1.5 shrink-0 bg-accent" />
-            Currently building enterprise AI systems at {site.currentOrg}.
+            <span aria-hidden className="size-1.5 shrink-0 bg-accent" />
+            <span>AI/ML Engineer (PPO) at {site.currentOrg}</span>
+            <span aria-hidden className="text-fg-3">·</span>
+            <a
+              href="#smart-toll-anpr"
+              className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
+              Published Indian Patent 52/2025
+            </a>
+            <span aria-hidden className="text-fg-3">·</span>
+            <span className="text-accent font-medium">Open to opportunities</span>
           </p>
         </div>
 
-        <div className="col-span-full md:col-span-6 md:col-start-2 lg:col-span-6 lg:col-start-auto xl:col-span-5">
+        <div className="col-span-full md:col-span-8 md:col-start-1 lg:col-span-6 lg:col-start-7">
           <HeroSchematic />
         </div>
       </div>
 
-      <div className="shell mt-16 pb-16 lg:mt-20 lg:pb-24">
+      <div className="shell mt-4 pb-4 lg:mt-5 lg:pb-5">
         <CredibilityStrip />
       </div>
     </section>

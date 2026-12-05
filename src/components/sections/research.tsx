@@ -9,24 +9,29 @@ const ICONS = { trophy: Trophy, medal: Medal, flag: Flag } as const;
 
 export function Research() {
   return (
-    <section id="research" data-nav="experience" aria-labelledby="research-title" className="tone-dark section-space defer-render">
+    <section id="research" data-nav="about" aria-labelledby="research-title" className="tone-dark section-space defer-render">
       <div className="shell">
         <SectionHeading
           id="research-title"
           label="Research & achievements"
           title="Research and recognition."
-          intro="A filed patent application, a record of competitive hackathons, and the education behind them."
+          intro="A published Indian patent in Edge AI and ANPR, competitive hackathons, and the education behind them."
         />
 
         <div className="grid-page mt-14 gap-y-14 lg:mt-20">
           {/* Patent */}
           <article aria-labelledby="patent-title" className="col-span-full lg:col-span-6 lg:pr-12">
-            <p className="label-mono text-accent">{patent.status}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="label-mono text-accent">{patent.status}</p>
+              <span className="tabular label-mono border border-accent/60 bg-accent-wash px-2 py-0.5 text-accent">
+                Pub. {patent.publicationNumber} ({patent.publicationType})
+              </span>
+            </div>
             <h3 id="patent-title" className="mt-4 text-title">
               {patent.title}
             </h3>
             <dl className="mt-8 border-t border-line">
-              <div className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-line py-3">
+              <div className="grid grid-cols-1 gap-1 border-b border-line py-3 xs:grid-cols-[8.5rem_1fr] xs:gap-4">
                 <dt className="label-mono pt-0.5 text-fg-3">Office</dt>
                 <dd className="text-small text-fg">{patent.office}</dd>
               </div>
@@ -39,13 +44,35 @@ export function Research() {
                   <CopyButton value={patent.applicationNumber} label="Copy number" />
                 </dd>
               </div>
+              <div className="grid grid-cols-1 gap-1 border-b border-line py-3 xs:grid-cols-[8.5rem_1fr] xs:gap-4">
+                <dt className="label-mono pt-0.5 text-fg-3">Dates</dt>
+                <dd className="text-small text-fg">
+                  Filed {patent.filingDate} · Published {patent.publicationDate}
+                </dd>
+              </div>
+              <div className="grid grid-cols-1 gap-1 border-b border-line py-3 xs:grid-cols-[8.5rem_1fr] xs:gap-4">
+                <dt className="label-mono pt-0.5 text-fg-3">Field / IPC</dt>
+                <dd className="meta-mono text-fg-2">
+                  {patent.field} — {patent.ipc}
+                </dd>
+              </div>
+              <div className="grid grid-cols-1 gap-1 border-b border-line py-3 xs:grid-cols-[8.5rem_1fr] xs:gap-4">
+                <dt className="label-mono pt-0.5 text-fg-3">Inventors</dt>
+                <dd className="text-small text-fg">
+                  {patent.inventors} · Applicant: {patent.applicant}
+                </dd>
+              </div>
             </dl>
             <p className="mt-5 max-w-[52ch] text-small text-fg-2">
-              Verify it on the Indian Patent Office&apos;s public search by entering the application number.
+              Verify the official record on IP India&apos;s inPASS public search, or inspect the complete
+              system architecture and YOLOv8s benchmarks in Case Study 06.
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               <TextLink href={patent.searchUrl} external>
                 Open IP India public search
+              </TextLink>
+              <TextLink href={`#${patent.caseStudyId}`}>
+                Inspect Case Study 06
               </TextLink>
             </div>
           </article>
@@ -63,6 +90,13 @@ export function Research() {
                     <div className="col-start-2 sm:col-start-3">
                       <p className="text-small text-fg">{item.event}</p>
                       {item.detail ? <p className="meta-mono mt-0.5 text-fg-3">{item.detail}</p> : null}
+                      {item.href ? (
+                        <div className="mt-1.5">
+                          <TextLink href={item.href} external className="text-small">
+                            {item.linkLabel ?? "View highlight"}
+                          </TextLink>
+                        </div>
+                      ) : null}
                     </div>
                   </li>
                 );

@@ -120,6 +120,43 @@ function Automation() {
   );
 }
 
+function Vision() {
+  return (
+    <Frame
+      marker="cap-arrow-vision"
+      title="Diagram: camera frames run through YOLOv8s and EasyOCR while ESP32 BLE signals pass through a 50 m RSSI radar filter on a Raspberry Pi to cross-verify vehicles."
+    >
+      <Box x={8} y={12} w={94} h={28} label="Cam / YOLOv8s" />
+      <Box x={8} y={96} w={94} h={28} label="ESP32 BLE 50m" />
+      <Wire marker="cap-arrow-vision" d="M102 26 H128 V54" n={0} arrow={false} />
+      <Wire marker="cap-arrow-vision" d="M102 110 H128 V82" n={1} arrow={false} />
+      <Junction x={128} y={68} />
+      <Wire marker="cap-arrow-vision" d="M128 68 H144" n={2} />
+      <Box x={146} y={50} w={84} h={36} label="Pi RSSI Brain" accent />
+      <Wire marker="cap-arrow-vision" d="M230 68 H250" n={3} />
+      <Box x={252} y={50} w={62} h={36} label="ANPR" />
+      <Label x={198} y={108}>IoU · pHash · EasyOCR</Label>
+    </Frame>
+  );
+}
+
+function Backend() {
+  return (
+    <Frame
+      marker="cap-arrow-backend"
+      title="Diagram: React and Next.js interfaces call Node.js Express or FastAPI services backed by MongoDB 2dsphere geospatial queries."
+    >
+      <Box x={8} y={50} w={84} h={36} label="React / Next" />
+      <Wire marker="cap-arrow-backend" d="M92 68 H118" n={0} />
+      <Box x={120} y={50} w={88} h={36} label="Express / API" accent />
+      <Wire marker="cap-arrow-backend" d="M208 68 H234" n={1} />
+      <Box x={236} y={50} w={78} h={36} label="Mongo / Geo" />
+      <Label x={164} y={28}>5-step engine · OpenAPI</Label>
+      <Label x={275} y={108}>20 km Haversine</Label>
+    </Frame>
+  );
+}
+
 function Infrastructure() {
   return (
     <Frame marker="cap-arrow-infrastructure" title="Diagram: an Azure VM running Ubuntu hosts Docker containers with a FastAPI service calling an Ollama-served GGUF model on GPU inference.">
@@ -143,10 +180,14 @@ export function CapabilityDiagram({ kind }: { kind: Capability["diagram"] }) {
   switch (kind) {
     case "agentic":
       return <Agentic />;
+    case "vision":
+      return <Vision />;
     case "integration":
       return <Integration />;
     case "automation":
       return <Automation />;
+    case "backend":
+      return <Backend />;
     case "infrastructure":
       return <Infrastructure />;
   }

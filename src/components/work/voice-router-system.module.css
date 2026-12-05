@@ -1,0 +1,164 @@
+/* Container-driven fluid scaling and responsive layouts for Fig. 8
+   (Bonn Group Multi-Agent Voice AI Router & CRM Intelligence). */
+
+@property --voice-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --voice-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.root {
+  container: voicefig / inline-size;
+}
+
+.metricValue {
+  font-size: clamp(1.25rem, 1.05rem + 1.2vw, 1.875rem);
+  line-height: 1.05;
+}
+
+@supports (font-size: 1cqi) {
+  .metricValue {
+    font-size: clamp(1.25rem, 0.95rem + 2.2cqi, 1.875rem);
+  }
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@container voicefig (min-width: 640px) {
+  .metricGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@container voicefig (min-width: 720px) {
+  .summaryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.agentSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@container voicefig (min-width: 820px) {
+  .agentSplit {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+}
+
+/* ── Single-row scrollable tablist with scroll-driven edge fades ──── */
+
+.tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 1.75rem;
+  scrollbar-width: none;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0.75rem;
+  --fade-size: 2rem;
+}
+
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .tablist {
+    mask:
+      linear-gradient(#000, #000) no-clip subtract,
+      linear-gradient(to right, #000, transparent) 0 0 / var(--voice-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, #000) 100% 0 / var(--voice-fade-end) 100% no-repeat no-clip;
+    animation:
+      voice-fade-start-anim linear both,
+      voice-fade-end-anim linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes voice-fade-start-anim {
+  to {
+    --voice-fade-start: var(--fade-size);
+  }
+}
+
+@keyframes voice-fade-end-anim {
+  from {
+    --voice-fade-end: var(--fade-size);
+  }
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 40px;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+@media (pointer: coarse) {
+  .tab {
+    min-block-size: 44px;
+  }
+}
+
+.tab:hover {
+  color: var(--fg);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--fg);
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.25rem 0;
+  border-block-end: 2px solid var(--accent);
+}
+
+.tabIndex {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}
+
+.tab[aria-selected="true"] .tabIndex {
+  color: var(--accent);
+}

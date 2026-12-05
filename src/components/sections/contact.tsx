@@ -19,7 +19,8 @@ export function Contact() {
               Have a complex workflow? Let&apos;s make it intelligent.
             </h2>
             <p className="mt-8 max-w-[44ch] text-lede text-fg-2">
-              Open to opportunities in AI Engineering, Generative AI, Agentic AI and Enterprise Automation.
+              Open to opportunities in AI Engineering, Applied AI Research, Generative &amp; Agentic AI,
+              Computer Vision and Enterprise Automation.
             </p>
             <div className="mt-10 flex flex-col gap-3 xs:flex-row">
               <ButtonLink href={mailto} arrow="up-right" className="w-full xs:w-auto">

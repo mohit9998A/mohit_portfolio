@@ -11,8 +11,8 @@ export function SiteFooter() {
         <div className="col-span-full flex flex-col gap-3 lg:col-span-6">
           <Monogram />
           <p className="max-w-[44ch] text-small text-fg-2">
-            {site.name} — {site.role} building enterprise AI assistants, multi-agent systems and
-            automation from {site.location}.
+            {site.name} — {site.role}, {site.researchRole} building enterprise AI assistants, multi-agent
+            systems, computer vision and automation from {site.location}.
           </p>
         </div>
 

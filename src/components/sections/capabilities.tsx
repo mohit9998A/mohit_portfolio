@@ -5,13 +5,18 @@ import { CapabilityDiagram } from "./capability-diagrams";
 
 export function Capabilities() {
   return (
-    <section id="capabilities" data-nav="capabilities" aria-labelledby="capabilities-title" className="section-space defer-render">
+    <section
+      id="capabilities"
+      data-nav="capabilities"
+      aria-labelledby="capabilities-title"
+      className="section-space defer-render border-t border-line bg-raised"
+    >
       <div className="shell">
         <SectionHeading
           id="capabilities-title"
           label="Capabilities"
           title="What I Actually Engineer."
-          intro="Four areas I work across — from the model layer to the machines it runs on."
+          intro="Six areas I work across — from foundation models and computer vision to edge hardware and cloud deployment."
         />
 
         <ol className="mt-14 grid border-b border-line lg:mt-20 lg:grid-cols-2">

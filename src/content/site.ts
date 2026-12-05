@@ -16,6 +16,7 @@ export const site = {
   initials: "MD",
   monogramSuffix: "Systems Engineering",
   role: "AI/ML Engineer",
+  researchRole: "MCA AIML Student · AI Researcher & Patent Inventor",
   location: "Chandigarh, India",
   currentOrg: "Bonn Nutrients",
   email: "mohitduttaaiml@gmail.com",
@@ -26,15 +27,17 @@ export const site = {
     "https://drive.google.com/file/d/1tA_lbewI2eqIm83_eZSgcz0kI6bJleyF/view?usp=sharing",
   resumeFileName: "Mohit-Dutta-AI-ML-Engineer-Resume.pdf",
   seo: {
-    title: "Mohit Dutta | AI Engineer | Generative AI & Agentic AI",
+    title: "Mohit Dutta | AI/ML Engineer, MCA AIML Student & AI Researcher",
     description:
-      "Portfolio of Mohit Dutta, AI/ML Engineer specializing in Generative AI, Agentic AI, LLMs, Multi-Agent Systems, RAG, MCP and Enterprise AI Automation.",
+      "Portfolio of Mohit Dutta — AI/ML Engineer, MCA AIML Student, AI Researcher and Indian Patent Inventor (Pub. 52/2025) specializing in Generative AI, Agentic AI, Computer Vision (YOLOv8), Edge IoT and Enterprise AI Automation.",
   },
   profiles: {
     linkedin: "https://www.linkedin.com/in/mohitduttaai",
     github: "https://github.com/mohit9998A",
     leetcode: "https://leetcode.com/u/mohitcod",
     automationRepo: "https://github.com/mohit9998A/N8n-Social-Media-Marketing-Automation",
+    anprRepo: "https://github.com/mohit9998A/ANPR-system",
+    tollDemoVideo: "https://www.linkedin.com/posts/mohitduttaai_ai-machinelearning-deeplearning-ugcPost-7362124866050797570-Zj4d/",
   },
 } as const;
 
@@ -44,10 +47,11 @@ export type NavItem = { id: string; label: string; hint: string };
 
 /** Primary navigation. `id` must match a section's `data-nav` group. */
 export const navItems: NavItem[] = [
-  { id: "work", label: "Work", hint: "Five case studies" },
-  { id: "capabilities", label: "Capabilities", hint: "Four areas and the stack" },
-  { id: "experience", label: "Experience", hint: "Roles, research, education" },
-  { id: "about", label: "About", hint: "Background" },
+  { id: "highlights", label: "Featured", hint: "LinkedIn posts, photos & demo videos" },
+  { id: "experience", label: "Experience", hint: "Timeline, NOC internship & PPO" },
+  { id: "work", label: "Work", hint: "Seven case studies & live sites" },
+  { id: "capabilities", label: "Capabilities", hint: "Six areas and the stack" },
+  { id: "about", label: "About", hint: "Research, patent & background" },
   { id: "contact", label: "Contact", hint: "Email, phone, profiles" },
 ];
 

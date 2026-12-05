@@ -6,9 +6,10 @@ import { site } from "@/content/site";
 
 const FACTS = [
   { label: "Based in", value: site.location },
-  { label: "Currently", value: `${site.role}, ${site.currentOrg}` },
-  { label: "Education", value: "MCA, AI & Machine Learning — Chandigarh University" },
-  { label: "Focus", value: "Agentic AI, enterprise LLM systems, automation" },
+  { label: "Currently", value: `${site.role} (PPO), ${site.currentOrg} — Intern Jan–May 2026 (NOC) → Full-Time June 2026` },
+  { label: "Research & Study", value: "MCA AIML Student (2024–2026) & AI Researcher — Chandigarh University · BCA (2021–2024, PCTE)" },
+  { label: "Patent", value: "Indian Patent Published 52/2025 (App. 202511110608) — Edge AI & ANPR" },
+  { label: "Focus", value: "Agentic AI, multi-agent Voice AI, enterprise LLMs, computer vision, edge IoT" },
 ];
 
 export function About() {
@@ -36,17 +37,18 @@ export function About() {
           <div className="col-span-full md:col-span-5 lg:col-span-7 lg:col-start-6">
             <div className="max-w-[62ch] space-y-5 text-lede text-fg-2">
               <p className="text-fg">
-                I&apos;m interested in the intersection of Artificial Intelligence, software engineering and
+                I&apos;m an AI/ML Engineer, MCA AIML Student, AI Researcher and published Indian Patent
+                inventor working at the intersection of Artificial Intelligence, hardware edge sensing and
                 real business operations.
               </p>
               <p>
                 My work focuses on taking AI beyond experimentation — designing systems that connect language
-                models, data sources, APIs, enterprise applications and automation workflows.
+                models, computer vision, data sources, APIs, enterprise applications and automation workflows.
               </p>
               <p>
-                From self-hosted multi-agent assistants and intelligent business dashboards to AI-powered
-                customer experiences, I enjoy building systems that make complex operations simpler, faster and
-                more intelligent.
+                From self-hosted multi-agent assistants and intelligent business dashboards to a patented
+                ESP32 BLE + YOLOv8s ANPR smart tolling system, I build systems that make complex physical
+                and enterprise operations simpler, faster and more reliable.
               </p>
             </div>
 

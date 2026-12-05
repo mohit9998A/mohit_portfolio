@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Mohit Dutta — AI/ML Engineer building Generative AI, Agentic AI and enterprise LLM systems.";
+export const alt = "Mohit Dutta — AI/ML Engineer, AI Researcher & Indian Patent Inventor.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -72,7 +72,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 96, fontWeight: 600, letterSpacing: -4.5, lineHeight: 1 }}>Mohit Dutta</span>
             <span style={{ marginTop: 28, fontSize: 34, fontWeight: 400, color: "#545b63", lineHeight: 1.32 }}>
-              AI/ML Engineer — Generative AI, Agentic AI and enterprise LLM systems.
+              AI/ML Engineer, MCA AIML Student &amp; AI Researcher — Indian Patent 52/2025.
             </span>
           </div>
 

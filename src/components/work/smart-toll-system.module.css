@@ -1,0 +1,253 @@
+/* Container-driven fluid scaling, scrollable tabs, and responsive tables
+   for Fig. 7 (Contactless Smart Toll & High-Speed ANPR System). */
+
+@property --toll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --toll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.root {
+  container: tollfig / inline-size;
+}
+
+.metricValue {
+  font-size: clamp(1.25rem, 1.05rem + 1.2vw, 1.875rem);
+  line-height: 1.05;
+}
+
+@supports (font-size: 1cqi) {
+  .metricValue {
+    font-size: clamp(1.25rem, 0.95rem + 2.2cqi, 1.875rem);
+  }
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@container tollfig (min-width: 640px) {
+  .metricGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* ── Single-row scrollable tablist with scroll-driven edge fades ──── */
+
+.tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 1.75rem;
+  scrollbar-width: none;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0.75rem;
+  --fade-size: 2rem;
+}
+
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .tablist {
+    mask:
+      linear-gradient(#000, #000) no-clip subtract,
+      linear-gradient(to right, #000, transparent) 0 0 / var(--toll-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, #000) 100% 0 / var(--toll-fade-end) 100% no-repeat no-clip;
+    animation:
+      toll-fade-start-anim linear both,
+      toll-fade-end-anim linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes toll-fade-start-anim {
+  to {
+    --toll-fade-start: var(--fade-size);
+  }
+}
+
+@keyframes toll-fade-end-anim {
+  from {
+    --toll-fade-end: var(--fade-size);
+  }
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 40px;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+@media (pointer: coarse) {
+  .tab {
+    min-block-size: 44px;
+  }
+}
+
+.tab:hover {
+  color: var(--fg);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--fg);
+}
+
+/* Shape + border indicator (WCAG 1.4.1 & Forced Colors Mode safe) */
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.25rem 0;
+  border-block-end: 2px solid var(--accent);
+}
+
+.tabIndex {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}
+
+.tab[aria-selected="true"] .tabIndex {
+  color: var(--accent);
+}
+
+/* ── Architecture stage pipeline (fluid across container widths) ─── */
+
+.pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+@container tollfig (min-width: 500px) {
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@container tollfig (min-width: 820px) {
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr) 1.5rem minmax(0, 1fr) 1.5rem minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+  }
+}
+
+.presetGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.25rem), 1fr));
+  gap: 0.5rem;
+}
+
+.connector {
+  display: none;
+}
+
+@container tollfig (min-width: 820px) {
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+}
+
+/* ── Responsive tables (container-query stacked cards below 440px) ── */
+
+.tableWrap {
+  container-type: inline-size;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.rTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+@container (width < 440px) {
+  .rTable,
+  .rTable thead,
+  .rTable tbody,
+  .rTable tr,
+  .rTable th,
+  .rTable td {
+    display: block;
+  }
+
+  .rTable thead {
+    display: none;
+  }
+
+  .rTable tbody {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .rTable tr {
+    border: 1px solid var(--line);
+    background: var(--raised);
+    padding: 0.625rem 0.75rem;
+  }
+
+  .rTable tbody th[scope="row"] {
+    padding: 0 0 0.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  .rTable tbody td {
+    padding: 0.25rem 0;
+    text-align: left !important;
+    border: 0 !important;
+  }
+
+  .rTable tbody td::before {
+    content: attr(data-label) ": ";
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+    margin-bottom: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tablist {
+    animation: none;
+    mask: none;
+  }
+}

@@ -8,6 +8,7 @@ import { About } from "@/components/sections/about";
 import { Capabilities } from "@/components/sections/capabilities";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
+import { FeaturedHighlights } from "@/components/sections/featured-highlights";
 import { Research } from "@/components/sections/research";
 import { TechStack } from "@/components/sections/tech-stack";
 import { SelectedWork } from "@/components/work/selected-work";
@@ -19,7 +20,7 @@ const personJsonLd = {
   name: site.name,
   url: siteUrl,
   image: `${siteUrl}${portrait.src}`,
-  jobTitle: site.role,
+  jobTitle: `${site.role}, ${site.researchRole}`,
   description: site.seo.description,
   email: `mailto:${site.email}`,
   telephone: "+91-8968935766",
@@ -29,13 +30,20 @@ const personJsonLd = {
     { "@type": "CollegeOrUniversity", name: "Chandigarh University" },
     { "@type": "CollegeOrUniversity", name: "PCTE Group of Institutes" },
   ],
+  award: "Indian Patent Published 52/2025 (Application No. 202511110608) — Contactless Toll Collection System Using ESP32 Authentication and ANPR Verification",
   knowsAbout: [
     "Generative AI",
     "Agentic AI",
     "Large Language Models",
     "Multi-Agent Systems",
+    "Voice AI",
     "Retrieval Augmented Generation",
     "Model Context Protocol",
+    "Computer Vision",
+    "YOLOv8",
+    "Optical Character Recognition",
+    "Edge AI",
+    "IoT Systems",
     "LangChain",
     "LangGraph",
     "n8n",
@@ -57,13 +65,16 @@ export default function Home() {
           <Hero />
         </Suspense>
         <Suspense>
+          <FeaturedHighlights />
+        </Suspense>
+        <Suspense>
+          <Experience />
+        </Suspense>
+        <Suspense>
           <SelectedWork />
         </Suspense>
         <Suspense>
           <Capabilities />
-        </Suspense>
-        <Suspense>
-          <Experience />
         </Suspense>
         <Suspense>
           <TechStack />
