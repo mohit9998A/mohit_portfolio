@@ -1,4 +1,4 @@
-import { Award, PhoneCall, ScanLine, Users } from "lucide-react";
+import { Award, MapPin, PhoneCall, ScanLine, Users } from "lucide-react";
 import { type CSSProperties, Fragment } from "react";
 
 import { ButtonLink } from "@/components/ui/links";
@@ -16,21 +16,30 @@ const HEADLINE: HeadlinePart[] = [
   "systems.",
 ];
 
-/** Compact top identity bar — the portrait now sits inside the central Fig. 1 orchestrator node. */
-function IdentityPill() {
+/** Borderless editorial identity header — keeps focus cleanly above the headline without a heavy box. */
+function IdentityHeader() {
   return (
     <div
-      className="fade-in-up inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 border border-line-strong bg-raised/85 px-3 py-2"
+      className="fade-in-up flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line/80 pb-3.5"
       style={{ "--d": "80ms" } as CSSProperties}
     >
-      <span className="inline-flex items-center gap-2 font-display text-[0.875rem] font-semibold tracking-[-0.02em] text-fg">
-        <span aria-hidden className="size-1.5 shrink-0 bg-accent" />
+      <span className="font-display text-[1.125rem] font-semibold tracking-[-0.025em] text-fg sm:text-[1.25rem]">
         {site.name}
       </span>
-      <span aria-hidden className="text-fg-3">·</span>
-      <span className="label-mono text-fg-2">AI/ML Engineer · AI Researcher · MCA AIML</span>
-      <span aria-hidden className="hidden text-fg-3 sm:inline">·</span>
-      <span className="meta-mono hidden text-fg-3 sm:inline">{site.location}</span>
+
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-wash px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-accent">
+        <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+        AI/ML Engineer · AI Researcher
+      </span>
+
+      <span className="inline-flex items-center rounded-full bg-[#eae7df] px-2.5 py-1 font-mono text-[10.5px] font-medium text-fg-2">
+        MCA AIML
+      </span>
+
+      <span className="inline-flex items-center gap-1 text-[0.75rem] font-medium text-fg-3">
+        <MapPin aria-hidden strokeWidth={1.75} className="size-3.5 text-fg-3" />
+        {site.location}
+      </span>
     </div>
   );
 }
@@ -144,7 +153,7 @@ export function Hero() {
 
       <div className="shell grid-page items-start gap-y-8 lg:items-center">
         <div className="col-span-full lg:col-span-6">
-          <IdentityPill />
+          <IdentityHeader />
 
           <div className="mt-4 lg:mt-5">
             <Headline />
